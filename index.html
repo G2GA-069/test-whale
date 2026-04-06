@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whale</title>
+<style>
+  body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0a1628 0%, #1a3a5c 40%, #2d6187 70%, #4a9ec5 100%);
+    overflow: hidden;
+  }
+  .scene { position: relative; width: 600px; height: 500px; }
+
+  /* Bubbles */
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    animation: rise linear infinite;
+  }
+  .bubble:nth-child(1) { width:12px;height:12px;left:280px;bottom:60px;animation-duration:4s;animation-delay:0s; }
+  .bubble:nth-child(2) { width:8px;height:8px;left:300px;bottom:50px;animation-duration:3.5s;animation-delay:0.5s; }
+  .bubble:nth-child(3) { width:6px;height:6px;left:260px;bottom:70px;animation-duration:5s;animation-delay:1s; }
+  .bubble:nth-child(4) { width:10px;height:10px;left:310px;bottom:55px;animation-duration:4.5s;animation-delay:1.5s; }
+
+  @keyframes rise {
+    0% { transform: translateY(0) scale(1); opacity: 0.7; }
+    100% { transform: translateY(-400px) scale(0.3); opacity: 0; }
+  }
+
+  /* Whale body */
+  .whale {
+    position: absolute;
+    top: 140px;
+    left: 80px;
+    animation: swim 6s ease-in-out infinite;
+  }
+  @keyframes swim {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-20px) rotate(-2deg); }
+    50% { transform: translateY(0) rotate(0deg); }
+    75% { transform: translateY(15px) rotate(1deg); }
+  }
+
+  svg { filter: drop-shadow(0 10px 40px rgba(0,0,0,0.3)); }
+
+  .whale-body { fill: #2c3e6b; }
+  .whale-belly { fill: #8facc4; }
+  .whale-eye { fill: #0d1520; }
+  .whale-eye-shine { fill: #ffffff; }
+  .whale-mouth { fill: none; stroke: #1a2744; stroke-width: 2; stroke-linecap: round; }
+  .whale-fin { fill: #243358; }
+  .whale-tail { fill: #243358; }
+  .whale-spout {
+    fill: none;
+    stroke: rgba(255,255,255,0.5);
+    stroke-width: 2;
+    stroke-linecap: round;
+    animation: spout 4s ease-in-out infinite;
+  }
+  @keyframes spout {
+    0%, 60%, 100% { opacity: 0; transform: translateY(0) scaleY(0.3); }
+    70%, 90% { opacity: 1; transform: translateY(-10px) scaleY(1); }
+  }
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+
+  <div class="whale">
+    <svg width="420" height="240" viewBox="0 0 420 240">
+      <!-- Tail -->
+      <path class="whale-tail" d="M360,110 Q400,70 410,40 Q390,80 370,100 Q390,120 410,200 Q400,170 360,130 Z"/>
+
+      <!-- Body -->
+      <ellipse class="whale-body" cx="200" cy="120" rx="175" ry="90"/>
+
+      <!-- Belly -->
+      <ellipse class="whale-belly" cx="180" cy="145" rx="130" ry="50"/>
+
+      <!-- Belly lines -->
+      <line x1="80" y1="140" x2="250" y2="140" stroke="#7a9ab5" stroke-width="1" opacity="0.5"/>
+      <line x1="90" y1="152" x2="240" y2="152" stroke="#7a9ab5" stroke-width="1" opacity="0.5"/>
+      <line x1="100" y1="164" x2="230" y2="164" stroke="#7a9ab5" stroke-width="1" opacity="0.5"/>
+      <line x1="115" y1="176" x2="215" y2="176" stroke="#7a9ab5" stroke-width="1" opacity="0.5"/>
+
+      <!-- Pectoral fin -->
+      <path class="whale-fin" d="M160,160 Q130,200 100,220 Q140,200 170,170 Z"/>
+
+      <!-- Eye -->
+      <circle class="whale-eye" cx="80" cy="105" r="10"/>
+      <circle class="whale-eye-shine" cx="76" cy="101" r="3"/>
+
+      <!-- Mouth -->
+      <path class="whale-mouth" d="M35,125 Q55,140 80,138"/>
+
+      <!-- Spout -->
+      <g class="whale-spout" transform="translate(120, 25)">
+        <path d="M0,0 Q-10,-20 -5,-40"/>
+        <path d="M0,0 Q0,-25 0,-45"/>
+        <path d="M0,0 Q10,-20 5,-40"/>
+      </g>
+    </svg>
+  </div>
+</div>
+</body>
+</html>
